@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كروت | كارت دعوة وشهادة تقدير وكارت تهنئة</title>
+<meta name="description" content="اكتب الكلام، اختار الشكل، وشوف الكارت قدامك، واطبعه أو احفظه PDF على ورقة A4.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>كروت</h1>
+  <p>كارت دعوة أو شهادة تقدير أو تهنئة، تكتبه وتطبعه من المتصفح.</p>
+</header>
+
+<main class="wrap">
+
+  <section class="side">
+
+    <div class="tabs" id="tabs">
+      <button type="button" class="tab is-on" data-t="inv">دعوة</button>
+      <button type="button" class="tab" data-t="cert">شهادة تقدير</button>
+      <button type="button" class="tab" data-t="cong">كارت تهنئة</button>
+    </div>
+
+    <div class="looks" id="looks"></div>
+
+    <label class="field">
+      <span id="lab-title">المناسبة</span>
+      <input id="in-title" type="text" maxlength="60" autocomplete="off">
+    </label>
+
+    <label class="field">
+      <span id="lab-body">التفاصيل</span>
+      <textarea id="in-body" rows="4" maxlength="320"></textarea>
+    </label>
+
+    <label class="field">
+      <span id="lab-date">التاريخ</span>
+      <input id="in-date" type="text" maxlength="40" autocomplete="off">
+    </label>
+
+    <label class="field">
+      <span id="lab-from">من</span>
+      <input id="in-from" type="text" maxlength="40" autocomplete="off">
+    </label>
+
+  </section>
+
+  <section class="show">
+    <div class="stage" id="stage">
+      <div class="paper t-inv l1" id="paper">
+        <div class="frame"></div>
+        <div class="band"></div>
+        <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+        <div class="content">
+          <div class="head">
+            <div class="kicker" id="v-kicker">دعوة</div>
+            <div class="orn"></div>
+          </div>
+          <div class="main">
+            <div class="lead" id="v-lead"></div>
+            <h2 class="title" id="v-title"></h2>
+            <div class="line"></div>
+            <p class="body" id="v-body"></p>
+          </div>
+          <div class="foot">
+            <div class="who"><span class="lab">من</span><span class="val" id="v-from"></span></div>
+            <div class="when"><span class="lab">التاريخ</span><span class="val" id="v-date"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="act">
+      <button type="button" class="print" id="btn-print">اطبع أو احفظ PDF</button>
+      <p class="note">الكارت بيطلع على ورقة A4. الطباعة بتطلع من المتصفح، ولو عايز ملف اختار «حفظ كـ PDF» في خانة الطابعة.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
