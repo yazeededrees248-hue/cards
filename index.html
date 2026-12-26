@@ -5,9 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كروت | كارت دعوة وشهادة تقدير وكارت تهنئة</title>
 <meta name="description" content="اكتب الكلام، اختار الشكل، وشوف الكارت قدامك، واطبعه أو احفظه PDF على ورقة A4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@400;600;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="fan" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor">
+        <path d="M0 112 A112 112 0 0 1 112 0" stroke-width="2.6"/>
+        <path d="M0 88 A88 88 0 0 1 88 0" stroke-width="1.3"/>
+        <path d="M0 64 A64 64 0 0 1 64 0" stroke-width="1.3"/>
+        <path d="M0 40 A40 40 0 0 1 40 0" stroke-width="1.3"/>
+        <path d="M0 16 A16 16 0 0 1 16 0" stroke-width="1.3"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="11.3" cy="11.3" r="3"/>
+        <circle cx="61.8" cy="16.6" r="2.2"/><circle cx="16.6" cy="61.8" r="2.2"/>
+        <circle cx="55.4" cy="32" r="2.2"/><circle cx="32" cy="55.4" r="2.2"/>
+        <circle cx="45.3" cy="45.3" r="2.2"/>
+        <circle cx="81.3" cy="33.7" r="2.6"/><circle cx="33.7" cy="81.3" r="2.6"/>
+        <circle cx="103.5" cy="42.9" r="2.8"/><circle cx="42.9" cy="103.5" r="2.8"/>
+      </g>
+    </symbol>
+    <symbol id="star8" viewBox="-12 -12 24 24">
+      <g fill="currentColor">
+        <rect x="-8.5" y="-8.5" width="17" height="17"/>
+        <rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/>
+      </g>
+    </symbol>
+    <symbol id="divider" viewBox="0 0 300 24">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M6 12 H104"/><path d="M196 12 H294"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="4" cy="12" r="2.4"/><circle cx="296" cy="12" r="2.4"/>
+        <path d="M128 4 L136 12 L128 20 L120 12 Z"/>
+        <path d="M172 4 L180 12 L172 20 L164 12 Z"/>
+        <rect x="141" y="3" width="18" height="18"/>
+        <rect x="141" y="3" width="18" height="18" transform="rotate(45 150 12)"/>
+      </g>
+    </symbol>
+    <symbol id="seal" viewBox="0 0 180 180">
+      <circle cx="90" cy="90" r="86" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="90" cy="90" r="78" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="0.5 7" stroke-linecap="round"/>
+      <circle cx="90" cy="90" r="62" fill="none" stroke="currentColor" stroke-width="1"/>
+      <g fill="currentColor">
+        <rect x="70" y="70" width="40" height="40"/>
+        <rect x="70" y="70" width="40" height="40" transform="rotate(45 90 90)"/>
+      </g>
+    </symbol>
+    <symbol id="spray" viewBox="0 0 160 34">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M8 17 H58"/><path d="M102 17 H152"/>
+      </g>
+      <g fill="currentColor">
+        <path d="M80 5 c9 7 9 17 0 24 c-9 -7 -9 -17 0 -24z"/>
+        <path d="M56 17 c7 -7 14 -7 20 0 c-7 7 -14 7 -20 0z"/>
+        <path d="M104 17 c-7 -7 -14 -7 -20 0 c7 7 14 7 20 0z"/>
+        <circle cx="14" cy="17" r="2.2"/><circle cx="146" cy="17" r="2.2"/>
+      </g>
+    </symbol>
+    <symbol id="arch" viewBox="0 0 794 1123" preserveAspectRatio="none">
+      <g fill="none" stroke="currentColor">
+        <path d="M64 1060 L64 470 C64 330 210 240 397 150 C584 240 730 330 730 470 L730 1060" stroke-width="2.4"/>
+        <path d="M84 1060 L84 482 C84 352 222 270 397 184 C572 270 710 352 710 482 L710 1060" stroke-width="1.1"/>
+      </g>
+      <g fill="currentColor">
+        <rect x="389" y="120" width="16" height="16" transform="rotate(45 397 128)"/>
+        <circle cx="397" cy="128" r="4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 
 <header class="top">
   <h1>كروت</h1>
@@ -24,7 +97,7 @@
       <button type="button" class="tab" data-t="cong">كارت تهنئة</button>
     </div>
 
-    <div class="looks" id="looks"></div>
+    <div class="grid-thumbs" id="looks"></div>
 
     <label class="field">
       <span id="lab-title">المناسبة</span>
@@ -50,22 +123,31 @@
 
   <section class="show">
     <div class="stage" id="stage">
-      <div class="paper t-inv l1" id="paper">
+      <div class="paper" id="paper">
+        <div class="bg"></div>
+        <div class="panel"></div>
+        <div class="band up"></div>
+        <div class="band rail"></div>
         <div class="frame"></div>
-        <div class="band"></div>
-        <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+        <svg class="arch"><use href="#arch"/></svg>
+        <svg class="fan f1"><use href="#fan"/></svg>
+        <svg class="fan f2"><use href="#fan"/></svg>
+        <svg class="fan f3"><use href="#fan"/></svg>
+        <svg class="fan f4"><use href="#fan"/></svg>
+        <svg class="corner c1"><use href="#star8"/></svg>
+        <svg class="corner c2"><use href="#star8"/></svg>
+        <svg class="corner c3"><use href="#star8"/></svg>
+        <svg class="corner c4"><use href="#star8"/></svg>
+        <svg class="seal"><use href="#seal"/></svg>
         <div class="content">
-          <div class="head">
-            <div class="kicker" id="v-kicker">دعوة</div>
-            <div class="orn"></div>
-          </div>
-          <div class="main">
-            <div class="lead" id="v-lead"></div>
-            <h2 class="title" id="v-title"></h2>
-            <div class="line"></div>
-            <p class="body" id="v-body"></p>
-          </div>
+          <div class="kicker" id="v-kicker">دعوة</div>
+          <svg class="rule"><use href="#divider"/></svg>
+          <div class="lead" id="v-lead"></div>
+          <h2 class="title" id="v-title"></h2>
+          <svg class="rule2"><use href="#divider"/></svg>
+          <p class="body" id="v-body"></p>
           <div class="foot">
+            <svg class="spray"><use href="#spray"/></svg>
             <div class="who"><span class="lab">من</span><span class="val" id="v-from"></span></div>
             <div class="when"><span class="lab">التاريخ</span><span class="val" id="v-date"></span></div>
           </div>
