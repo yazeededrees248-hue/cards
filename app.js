@@ -154,7 +154,7 @@ function render() {
 
 function scaleThumbs() {
   var box = document.querySelector('.thumb .mini');
-  if (!box) return;
+  if (!box || !box.clientWidth) return;
   document.getElementById('looks').style.setProperty('--ts', box.clientWidth / 794);
 }
 
@@ -204,6 +204,7 @@ function buildThumbs() {
     box.appendChild(b);
   });
   scaleThumbs();
+  requestAnimationFrame(scaleThumbs);
 }
 
 function setTemplate(k) {
@@ -253,6 +254,13 @@ window.addEventListener('resize', function () {
   fitStage();
   scaleThumbs();
 });
+window.addEventListener('load', scaleThumbs);
+if (window.ResizeObserver) {
+  new ResizeObserver(scaleThumbs).observe(document.getElementById('looks'));
+}
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(scaleThumbs);
+}
 
 load();
 setTemplate(current);
