@@ -80,6 +80,38 @@
       </g>
     </symbol>
     <path id="leaf2" d="M0 -14 C10 -28 10 -52 0 -68 C-10 -52 -10 -28 0 -14 Z"/>
+    <path id="frond" d="M0 0 C14 -22 18 -50 9 -78 C0 -52 -7 -24 0 0 Z"/>
+    <symbol id="spray" viewBox="-120 -150 240 300">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <path d="M0 140 C-34 80 -30 10 0 -40 C24 -80 14 -120 0 -140"/>
+      </g>
+      <g fill="currentColor">
+        <use href="#frond" transform="translate(-16,96) rotate(-58) scale(0.85)"/>
+        <use href="#frond" transform="translate(-24,44) rotate(-64) scale(0.75)"/>
+        <use href="#frond" transform="translate(-18,-6) rotate(-58) scale(0.65)"/>
+        <use href="#frond" transform="translate(-6,-54) rotate(-40) scale(0.5)"/>
+        <use href="#frond" transform="translate(14,90) rotate(52) scale(0.8)"/>
+        <use href="#frond" transform="translate(22,38) rotate(58) scale(0.7)"/>
+        <use href="#frond" transform="translate(16,-14) rotate(52) scale(0.6)"/>
+        <use href="#frond" transform="translate(6,-62) rotate(34) scale(0.45)"/>
+        <circle cx="0" cy="-142" r="7"/>
+      </g>
+    </symbol>
+    <symbol id="palm" viewBox="-110 -96 220 116">
+      <g fill="currentColor">
+        <use href="#frond" transform="rotate(-64) scale(0.55)"/>
+        <use href="#frond" transform="rotate(-42) scale(0.78)"/>
+        <use href="#frond" transform="rotate(-20) scale(0.94)"/>
+        <use href="#frond" transform="rotate(0)"/>
+        <use href="#frond" transform="rotate(20) scale(0.94)"/>
+        <use href="#frond" transform="rotate(42) scale(0.78)"/>
+        <use href="#frond" transform="rotate(64) scale(0.55)"/>
+        <circle cx="0" cy="4" r="5"/>
+      </g>
+    </symbol>
+    <symbol id="archwide" viewBox="0 0 400 300">
+      <path d="M0 300 V140 C30 60 150 18 200 0 C250 18 370 60 400 140 V300 Z" fill="currentColor"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -122,10 +154,10 @@
 
   <section class="show">
     <div class="stage" id="stage">
-      <div class="paper" id="paper">
+      <div class="paper" id="paper" data-sec="inv" data-lay="i1" data-pal="black">
         <div class="card">
           <div class="panel"></div>
-          <svg class="motif"><use href="#arch"/></svg>
+          <svg class="motif"><use href="#spray"/></svg>
           <div class="content">
             <div class="mid">
               <div class="kicker" id="v-kicker">دعوة</div>
@@ -146,6 +178,11 @@
       <button type="button" class="print" id="btn-print">اطبع أو احفظ PDF</button>
       <p class="note">الكارت بيطلع على ورقة A4. الطباعة بتطلع من المتصفح، ولو عايز ملف اختار «حفظ كـ PDF» في خانة الطابعة.</p>
     </div>
+  </section>
+
+  <section class="pick">
+    <h2>اختار الشكل <span id="pick-n"></span></h2>
+    <div class="grid" id="grid"></div>
   </section>
 
 </main>
